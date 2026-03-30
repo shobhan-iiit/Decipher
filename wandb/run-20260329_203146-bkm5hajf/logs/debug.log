@@ -1,0 +1,21 @@
+2026-03-29 20:31:46,127 INFO    MainThread:36731 [wandb_setup.py:_flush():81] Current SDK version is 0.25.1
+2026-03-29 20:31:46,127 INFO    MainThread:36731 [wandb_setup.py:_flush():81] Configure stats pid to 36731
+2026-03-29 20:31:46,127 INFO    MainThread:36731 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-03-29 20:31:46,127 INFO    MainThread:36731 [wandb_init.py:setup_run_log_directory():717] Logging user logs to /home/lparida/Desktop/INLP/A33/wandb/run-20260329_203146-bkm5hajf/logs/debug.log
+2026-03-29 20:31:46,128 INFO    MainThread:36731 [wandb_init.py:setup_run_log_directory():718] Logging internal logs to /home/lparida/Desktop/INLP/A33/wandb/run-20260329_203146-bkm5hajf/logs/debug-internal.log
+2026-03-29 20:31:46,128 INFO    MainThread:36731 [wandb_init.py:init():844] calling init triggers
+2026-03-29 20:31:46,128 INFO    MainThread:36731 [wandb_init.py:init():849] wandb.init called with sweep_config: {}
+config: {'plain_file': 'data/plain.txt', 'cipher_file': 'data/cipher_00.txt', 'space_token': '9', 'seed': 42, 'train_ratio': 0.8, 'val_ratio': 0.1, 'max_seq_len': 256, 'batch_size': 256, 'num_workers': 4, 'model': {'embed_dim': 128, 'hidden_dim': 512, 'num_layers': 2, 'dropout': 0.1}, 'training': {'epochs': 25, 'learning_rate': 0.001, 'lr_step_size': 15, 'lr_gamma': 0.5, 'clip_grad': 1.0, 'label_smoothing': 0.0, 'patience': 8}, 'checkpoint_dir': 'checkpoints/task1', 'wandb': {'enabled': True, 'project': 'inlp-a3'}, 'huggingface': {'enabled': True, 'repo_id': 'Shobh45/inlp_task2'}, 'cipher_vocab_size': 54, 'plain_vocab_size': 54, '_wandb': {}}
+2026-03-29 20:31:46,128 INFO    MainThread:36731 [wandb_init.py:init():892] starting backend
+2026-03-29 20:31:46,371 INFO    MainThread:36731 [wandb_init.py:init():895] sending inform_init request
+2026-03-29 20:31:46,389 INFO    MainThread:36731 [wandb_init.py:init():903] backend started and connected
+2026-03-29 20:31:46,392 INFO    MainThread:36731 [wandb_init.py:init():973] updated telemetry
+2026-03-29 20:31:46,394 INFO    MainThread:36731 [wandb_init.py:init():997] communicating run to backend with 90.0 second timeout
+2026-03-29 20:31:47,430 INFO    MainThread:36731 [wandb_init.py:init():1042] starting run threads in backend
+2026-03-29 20:31:47,513 INFO    MainThread:36731 [wandb_run.py:_console_start():2524] atexit reg
+2026-03-29 20:31:47,514 INFO    MainThread:36731 [wandb_run.py:_redirect():2373] redirect: wrap_raw
+2026-03-29 20:31:47,514 INFO    MainThread:36731 [wandb_run.py:_redirect():2442] Wrapping output streams.
+2026-03-29 20:31:47,514 INFO    MainThread:36731 [wandb_run.py:_redirect():2465] Redirects installed.
+2026-03-29 20:31:47,516 INFO    MainThread:36731 [wandb_init.py:init():1082] run started, returning control to user process
+2026-03-29 20:34:41,392 INFO    wandb-AsyncioManager-main:36731 [service_client.py:_forward_responses():134] Reached EOF.
+2026-03-29 20:34:41,392 INFO    wandb-AsyncioManager-main:36731 [mailbox.py:close():155] Closing mailbox, abandoning 1 handles.

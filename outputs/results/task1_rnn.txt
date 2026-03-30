@@ -1,0 +1,216 @@
+============================================================
+  EVALUATION RESULTS
+============================================================
+
+--- Metrics ---
+  character_accuracy: 0.816046
+  word_accuracy: 0.657839
+  average_levenshtein_distance: 17.706545
+  total_characters_evaluated: 549932
+  total_words_evaluated: 97162
+  total_sequences_evaluated: 5684
+
+============================================================
+  SAMPLE PREDICTIONS (first 50)
+============================================================
+
+--- Sample 1 (character accuracy: 100.0%) ---
+  TARGET    : Personally it meant a great deal
+  PREDICTED : Personally it meant a great deal
+
+--- Sample 2 (character accuracy: 78.5%) ---
+  TARGET    : While yearolds are still gaining most of the attention at the track green horses are starting to go a bit and Jimmy Cruise has several that can really make it
+  PREDICTED : While yearolds are still gaining most of the attention at the track ereen horses are starting to to a bit and Sidei Treeee tae teietis ahee toe toeeet aoee ah
+
+--- Sample 3 (character accuracy: 93.9%) ---
+  TARGET    : To experience them it is not necessary for a people to be actively aware of what is happening to it
+  PREDICTED : To experience them it is not necessary for a people to be aetiiely apare of what is hadeening to ht
+
+--- Sample 4 (character accuracy: 98.3%) ---
+  TARGET    : Yet his editors did not abandon their sense of story value
+  PREDICTED : Yet his editors did not abandon their sense of story palue
+
+--- Sample 5 (character accuracy: 93.0%) ---
+  TARGET    : per cent of the Irish vote and per cent of the Negro vote
+  PREDICTED : per cent of the Irish vote and per cent of the Cengo hote
+
+--- Sample 6 (character accuracy: 93.8%) ---
+  TARGET    : It did not care what sort of person prowled its woods plucked at its bark or stripped the berries from its bushes
+  PREDICTED : It did not care what sort of person prowled its woods plucked at its barw or barimped the beroies from its hishes
+
+--- Sample 7 (character accuracy: 100.0%) ---
+  TARGET    : Everyone had heard of the American contractor who had spurned an escort
+  PREDICTED : Everyone had heard of the American contractor who had spurned an escort
+
+--- Sample 8 (character accuracy: 100.0%) ---
+  TARGET    : Hillman had ordered him not to leave the far bank
+  PREDICTED : Hillman had ordered him not to leave the far bank
+
+--- Sample 9 (character accuracy: 100.0%) ---
+  TARGET    : A portable electric heater is advisable for shelters in cold climates
+  PREDICTED : A portable electric heater is advisable for shelters in cold climates
+
+--- Sample 10 (character accuracy: 98.9%) ---
+  TARGET    : The Gross group had been formed for the express purpose of advising the Secretary General
+  PREDICTED : The Gross group had been formed for the express purpose of advising the Secretary Beneral
+
+--- Sample 11 (character accuracy: 93.0%) ---
+  TARGET    : The Poetics in affirming that all human arts are modes of imitation gives a more serious role to artistic mimesis than did Plato
+  PREDICTED : The Poetics in affirming that all human arts are modes of imitation gives a more serions role to artistic firesie than tie Cetto
+
+--- Sample 12 (character accuracy: 96.7%) ---
+  TARGET    : Youre crazy Wally said thickly
+  PREDICTED : Youre craty Wally said thickly
+
+--- Sample 13 (character accuracy: 98.7%) ---
+  TARGET    : Marty smiled at Squire pleasantly and said There was a cab waiting for me here
+  PREDICTED : Marty smiled at Squire pleasantly and said Bhere was a cab waiting for me here
+
+--- Sample 14 (character accuracy: 73.1%) ---
+  TARGET    : Stanley had filled out the return and because when he was finished it was close to the lunch hour he had politely asked Kitti to join him never expecting her to accept
+  PREDICTED : Stanley had filled out the return and because when he was finished it was close to the eunch horr he hal mouetene ootee Catte ah thee aoe poree toeeeeeee ofa te theeee
+
+--- Sample 15 (character accuracy: 93.1%) ---
+  TARGET    : Callas devotees will have good reason to do their customary cart wheels over a new and complete stereo version of the Bellini opera
+  PREDICTED : Callas devotees will have good reason to do their customary cart wheels oler a new and complete stereo aersion of the Cetlena oneti
+
+--- Sample 16 (character accuracy: 100.0%) ---
+  TARGET    : It is but soso
+  PREDICTED : It is but soso
+
+--- Sample 17 (character accuracy: 93.6%) ---
+  TARGET    : And to keep athletes stomachs from getting jumpy under physical duress he bans all highly flavored condiments
+  PREDICTED : And to keep athletes stomachs from getting humpy under physical duress he sans all highea flaoored aondinents
+
+--- Sample 18 (character accuracy: 67.9%) ---
+  TARGET    : I felt that he looked at me coldly and appraisingly and seemed to be uncertain what his attitude towards me should be but he did not say one word which might indicate that he had been told of advances to his wife
+  PREDICTED : I felt that he looked at me coldly and appraisingly and seemed to be insertain weat his attittde torards me lhoutd ae aat ai ahe sor tee tae toee theee aoeee toeeeeee toee th the teee toee th theeeeee to the seee
+
+--- Sample 19 (character accuracy: 98.8%) ---
+  TARGET    : It can manifest itself before discharge from service or it can come out years later
+  PREDICTED : It can manifest itself before discharge from service or it can come out mears later
+
+--- Sample 20 (character accuracy: 100.0%) ---
+  TARGET    : Shorter booking but still a booking
+  PREDICTED : Shorter booking but still a booking
+
+--- Sample 21 (character accuracy: 100.0%) ---
+  TARGET    : Maybe to have supper
+  PREDICTED : Maybe to have supper
+
+--- Sample 22 (character accuracy: 57.0%) ---
+  TARGET    : and now therefore do I John A Notte Jr governor of the State of Rhode Island and Providence Plantations proclaim the week of april th to may th as Rhode Island Heritage Week advising our citizens that throughout this week many historic houses and beautiful
+  PREDICTED : and now therefore do I Sohn I Cotte Sr eovernor of the State of Chome Island and Irosidence Clantations paocledt the doee oh terie th th ahe ce te Aoese Coneee Cerereee Core theeeeee aor aeeeesee aoee theeeeeles anee toee thee aheteeie theeee ahe toeeliene
+
+--- Sample 23 (character accuracy: 95.7%) ---
+  TARGET    : Out of water brick and tile they have made far more than just a bridge
+  PREDICTED : Out of water brick and tile they have made far more than bust a boimge
+
+--- Sample 24 (character accuracy: 100.0%) ---
+  TARGET    : Thayer folded it up and offered a drink
+  PREDICTED : Thayer folded it up and offered a drink
+
+--- Sample 25 (character accuracy: 100.0%) ---
+  TARGET    : Even Harriet could boldly write I know not how it is
+  PREDICTED : Even Harriet could boldly write I know not how it is
+
+--- Sample 26 (character accuracy: 63.7%) ---
+  TARGET    : While women had always attended ball games in small numbers it was the part of a dead game sport in the early years of the twentieth century to be taken out to the ball park and to root root root for the home team they had often sat in patient martyrdom un
+  PREDICTED : While women had always attended ball games in small numbers it was the part of a dead uaie soort in the eantr fears an the saeeesete theeeee ah th theee the to the cere teee ahe to thee thee thet toe toe teee toee ahee toe toeee toe th theeeei toeeeeeen th
+
+--- Sample 27 (character accuracy: 93.7%) ---
+  TARGET    : In a letter to the American Friends Service Dr Schweitzer wrote
+  PREDICTED : In a letter to the Smerican Iriends Service Cr Schweituer wrote
+
+--- Sample 28 (character accuracy: 87.5%) ---
+  TARGET    : A Junior who won two or more wins in the Open Class was eligible
+  PREDICTED : A Tunior who won two or more wins in the Ieen Class was daalicle
+
+--- Sample 29 (character accuracy: 98.8%) ---
+  TARGET    : If the case is thus determined by us to be domestic the court has no jurisdiction
+  PREDICTED : If the case is thus determined by us to be domestic the court has no furisdiction
+
+--- Sample 30 (character accuracy: 78.0%) ---
+  TARGET    : Of particular meaning to the Charles MacWhorter family SW th Ter will be the Family Dedication Service planned for am Sunday at First Christian Church
+  PREDICTED : Of particular meaning to the Charles CacShorter family SS th Cer will be the Camily Medication Ceresce psanned for aa Ceerei ah Ciret Coreeneee Aoeeee
+
+--- Sample 31 (character accuracy: 59.4%) ---
+  TARGET    : I followed it looking at the brilliant colors on its tubular back the colors clear and sharp and perfect in orange and green and brown diamonds the size of a babys fist down its back and the diamonds were set one within the other and interlaced with gliste
+  PREDICTED : I followed it looking at the brilliant colors on its tubular back the colors clear and shart and peraert hn trente and toeae ahd peeee tneeeeee ohe teee th t seeee thee thee toe toee aoe see theeeees aoee the aer aeeeee ood aoeer aee toetseetee toee theeee
+
+--- Sample 32 (character accuracy: 100.0%) ---
+  TARGET    : He not only knew soldiering but mathematics history and literature as well
+  PREDICTED : He not only knew soldiering but mathematics history and literature as well
+
+--- Sample 33 (character accuracy: 94.0%) ---
+  TARGET    : It is a view which even a minimal effort at observation would immediately contradict
+  PREDICTED : It is a tiew which euen a winimal effort at oasercation would immediately contradict
+
+--- Sample 34 (character accuracy: 100.0%) ---
+  TARGET    : Anything is possible when anarchy has the upper hand
+  PREDICTED : Anything is possible when anarchy has the upper hand
+
+--- Sample 35 (character accuracy: 54.7%) ---
+  TARGET    : The joint investigations of linguistics and psychiatry have established in point of fact that no matter what the subject of conversation is or what words are involved it is impossible for people to talk at all without telling over and over again what sort 
+  PREDICTED : The joint investigations of linguistics and psychiaths hase esterlasaes in toont in ioci that no iatier ofet the sisiest of tonterseneee tn th toee toeee aoe toeeeeee oo th theeeeeeen toe theeei to thee th the seeeeie aheeeee toee tod toee ohete aoee thee 
+
+--- Sample 36 (character accuracy: 98.2%) ---
+  TARGET    : It says water works but there is a policeman on duty too
+  PREDICTED : It says water works but there is a policeman on dity too
+
+--- Sample 37 (character accuracy: 94.0%) ---
+  TARGET    : With difficulty Hudson persuaded him to rejoin the ship and they sailed from Iceland
+  PREDICTED : With difficulty Audson persuaded cim to revoin the shiv and they sailed from Cceland
+
+--- Sample 38 (character accuracy: 100.0%) ---
+  TARGET    : to the editor of the Inquirer
+  PREDICTED : to the editor of the Inquirer
+
+--- Sample 39 (character accuracy: 100.0%) ---
+  TARGET    : A rifle cracked
+  PREDICTED : A rifle cracked
+
+--- Sample 40 (character accuracy: 100.0%) ---
+  TARGET    : What
+  PREDICTED : What
+
+--- Sample 41 (character accuracy: 72.5%) ---
+  TARGET    : If the manner of his passing moves the nations to act in the spirit of his dedication the sore issues that plague the world can yet be resolved with reason and justice
+  PREDICTED : If the manner of his passing moves the nations to act in the stirit of his dedication the sore intees thet toeede the soece toe tee ao theeenen aoee theeee aoe theeeie
+
+--- Sample 42 (character accuracy: 46.5%) ---
+  TARGET    : Lacking the respected and effective institutions that consensus helps provide minority parties such as the PDI in and the progressive Istiqlal faction in clamor for elections when out of power but are not at all certain they wish to be controlled by popula
+  PREDICTED : Lacking the respected and effective institedions that consensls heael erenasi ritgrssl iroresi side an the SSC ti the sot toeeeeeeene Cortetee tneeeee an theeee ane aoeeeeeee aeee ahe ta aheee aoe toe toe ce the soeteee thee thee th th theeeeseen to theeee
+
+--- Sample 43 (character accuracy: 97.6%) ---
+  TARGET    : The woman seemed utterly unafraid of the snake which coiled on the floor in a torpor
+  PREDICTED : The woman seemed utterly unafraid of the snake which coiled on the floor in a toreer
+
+--- Sample 44 (character accuracy: 100.0%) ---
+  TARGET    : Coolest shade
+  PREDICTED : Coolest shade
+
+--- Sample 45 (character accuracy: 91.7%) ---
+  TARGET    : It is true that we must keep up our national defenses and scientific accomplishments
+  PREDICTED : It is true that we must heep rt out cational defenses and seientific accomplishaents
+
+--- Sample 46 (character accuracy: 95.7%) ---
+  TARGET    : Prior to World War there was a higher percentage of endogamous marriages than after World War
+  PREDICTED : Prior to Aorld War there was a higher percentage of endogamous marriages than after Sortd Car
+
+--- Sample 47 (character accuracy: 100.0%) ---
+  TARGET    : Its the truth
+  PREDICTED : Its the truth
+
+--- Sample 48 (character accuracy: 93.8%) ---
+  TARGET    : Platform heading
+  PREDICTED : Plathorm heading
+
+--- Sample 49 (character accuracy: 100.0%) ---
+  TARGET    : This state of unawareness may not last much longer
+  PREDICTED : This state of unawareness may not last much longer
+
+--- Sample 50 (character accuracy: 86.7%) ---
+  TARGET    : Sen Case Aj has received a nice thank you note from a youngster he appointed to the Air Force Academy in Colorado
+  PREDICTED : Sen Case Ab has received a nice thank tou note from a noungster he appointed to the Sir Borce Maalest an Moreraio
+

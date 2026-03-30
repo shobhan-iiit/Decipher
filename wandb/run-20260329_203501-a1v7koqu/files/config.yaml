@@ -1,0 +1,84 @@
+_wandb:
+    value:
+        cli_version: 0.25.1
+        e:
+            uttop1sc0fj8hl3zika0huya33z1m829:
+                args:
+                    - task2_ssm
+                    - --mode
+                    - both
+                codePath: Desktop/INLP/A33/main.py
+                codePathLocal: main.py
+                cpu_count: 4
+                cpu_count_logical: 8
+                disk:
+                    /:
+                        total: "388419575808"
+                        used: "135301894144"
+                email: shobhan.dsa@gmail.com
+                executable: /home/lparida/Desktop/INLP/A33/.venv/bin/python3
+                host: lparida-HP-ZBook-Firefly-15-G7-Mobile-Workstation
+                memory:
+                    total: "16532148224"
+                os: Linux-6.17.0-19-generic-x86_64-with-glibc2.39
+                program: /home/lparida/Desktop/INLP/A33/main.py
+                python: CPython 3.11.7
+                root: /home/lparida/Desktop/INLP/A33
+                startedAt: "2026-03-29T15:05:01.774150Z"
+                writerId: uttop1sc0fj8hl3zika0huya33z1m829
+        m: []
+        python_version: 3.11.7
+        t:
+            "1":
+                - 1
+                - 49
+            "2":
+                - 1
+                - 49
+            "3":
+                - 13
+                - 16
+            "4": 3.11.7
+            "5": 0.25.1
+            "10":
+                - 20
+            "12": 0.25.1
+            "13": linux-x86_64
+data:
+    value:
+        max_vocab: 15000
+        min_freq: 2
+        seq_len: 128
+huggingface:
+    value:
+        enabled: true
+        repo_id: Shobh45/inlp_task2
+logging:
+    value:
+        log_every: 50
+        wandb_project: inlp-a3-task2
+        wandb_run_name: ssm-nwp
+model:
+    value:
+        dropout: 0.1
+        embedding_dim: 256
+        hidden_dim: 512
+        n_layers: 4
+        name: ssm
+        state_dim: 64
+paths:
+    value:
+        data_file: data/plain.txt
+        output_dir: outputs
+        results_file: outputs/results/task2_ssm.txt
+training:
+    value:
+        batch_size: 64
+        epochs: 20
+        grad_clip: 1
+        label_smoothing: 0.02
+        lr: "1e-3"
+        num_workers: 2
+        patience: 7
+        warmup_steps: 300
+        weight_decay: 0.01

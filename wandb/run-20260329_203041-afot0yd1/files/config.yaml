@@ -1,0 +1,91 @@
+_wandb:
+    value:
+        cli_version: 0.25.1
+        e:
+            hn80xp54s4ks6grjsjyeno8cpv2zz2xh:
+                args:
+                    - task1_lstm
+                    - --mode
+                    - both
+                codePath: Desktop/INLP/A33/main.py
+                codePathLocal: main.py
+                cpu_count: 4
+                cpu_count_logical: 8
+                disk:
+                    /:
+                        total: "388419575808"
+                        used: "135301410816"
+                email: shobhan.dsa@gmail.com
+                executable: /home/lparida/Desktop/INLP/A33/.venv/bin/python3
+                host: lparida-HP-ZBook-Firefly-15-G7-Mobile-Workstation
+                memory:
+                    total: "16532148224"
+                os: Linux-6.17.0-19-generic-x86_64-with-glibc2.39
+                program: /home/lparida/Desktop/INLP/A33/main.py
+                python: CPython 3.11.7
+                root: /home/lparida/Desktop/INLP/A33
+                startedAt: "2026-03-29T15:00:41.922903Z"
+                writerId: hn80xp54s4ks6grjsjyeno8cpv2zz2xh
+        m: []
+        python_version: 3.11.7
+        t:
+            "1":
+                - 1
+                - 49
+            "2":
+                - 1
+                - 49
+            "3":
+                - 13
+                - 16
+            "4": 3.11.7
+            "5": 0.25.1
+            "12": 0.25.1
+            "13": linux-x86_64
+batch_size:
+    value: 256
+checkpoint_dir:
+    value: checkpoints/task1
+cipher_file:
+    value: data/cipher_00.txt
+cipher_vocab_size:
+    value: 54
+huggingface:
+    value:
+        enabled: true
+        repo_id: Shobh45/inlp_task2
+max_seq_len:
+    value: 256
+model:
+    value:
+        dropout: 0.1
+        embed_dim: 128
+        hidden_dim: 512
+        num_layers: 2
+num_workers:
+    value: 4
+plain_file:
+    value: data/plain.txt
+plain_vocab_size:
+    value: 54
+seed:
+    value: 42
+space_token:
+    value: "9"
+train_ratio:
+    value: 0.8
+training:
+    value:
+        clip_grad: 1
+        epochs: 25
+        label_smoothing: 0
+        learning_rate: 0.001
+        lr_gamma: 0.5
+        lr_step_size: 15
+        patience: 8
+val_ratio:
+    value: 0.1
+wandb:
+    value:
+        enabled: true
+        project: inlp-a3

@@ -1,0 +1,29 @@
+{
+  "os": "Linux-6.17.0-19-generic-x86_64-with-glibc2.39",
+  "python": "CPython 3.11.7",
+  "startedAt": "2026-03-29T13:28:09.692062Z",
+  "args": [
+    "task1_lstm",
+    "--mode",
+    "both"
+  ],
+  "program": "/home/lparida/Desktop/INLP/A33/main.py",
+  "codePath": "Desktop/INLP/A33/main.py",
+  "codePathLocal": "main.py",
+  "email": "shobhan.dsa@gmail.com",
+  "root": "/home/lparida/Desktop/INLP/A33",
+  "host": "lparida-HP-ZBook-Firefly-15-G7-Mobile-Workstation",
+  "executable": "/home/lparida/anaconda3/bin/python",
+  "cpu_count": 4,
+  "cpu_count_logical": 8,
+  "disk": {
+    "/": {
+      "total": "388419575808",
+      "used": "130068070400"
+    }
+  },
+  "memory": {
+    "total": "16532148224"
+  },
+  "writerId": "p8eg19mxx0a2ms4gtiuz6azwaw4651li"
+}

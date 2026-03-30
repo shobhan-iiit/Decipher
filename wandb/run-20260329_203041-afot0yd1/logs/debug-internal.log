@@ -1,0 +1,20 @@
+{"time":"2026-03-29T20:30:42.258451711+05:30","level":"INFO","msg":"wandb-core"}
+{"time":"2026-03-29T20:30:42.261087269+05:30","level":"INFO","msg":"stream: starting","core version":"0.25.1"}
+{"time":"2026-03-29T20:30:42.77169239+05:30","level":"INFO","msg":"stream: created new stream","id":"afot0yd1"}
+{"time":"2026-03-29T20:30:42.77173309+05:30","level":"INFO","msg":"handler: started"}
+{"time":"2026-03-29T20:30:42.77183236+05:30","level":"INFO","msg":"stream: started"}
+{"time":"2026-03-29T20:30:42.771882982+05:30","level":"INFO","msg":"sender: started"}
+{"time":"2026-03-29T20:30:42.771886598+05:30","level":"INFO","msg":"writer: started","stream_id":"afot0yd1"}
+{"time":"2026-03-29T20:30:43.425356433+05:30","level":"INFO","msg":"filestream: sending request","total_files":1,"console_offset":0,"console_lines":1}
+{"time":"2026-03-29T20:30:44.054369263+05:30","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-03-29T20:30:58.425957872+05:30","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":0,"events_lines":1,"console_offset":1,"console_lines":10,"uploaded_len":2}
+{"time":"2026-03-29T20:30:58.909603493+05:30","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-03-29T20:31:13.425980136+05:30","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":1,"events_lines":1,"console_offset":11,"console_lines":1}
+{"time":"2026-03-29T20:31:14.136509511+05:30","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-03-29T20:31:20.987260654+05:30","level":"INFO","msg":"stream: closing"}
+{"time":"2026-03-29T20:31:21.951965162+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-03-29T20:31:21.952470154+05:30","level":"INFO","msg":"filestream: sending request","total_files":2,"console_offset":11,"console_lines":50,"uploaded_len":3,"complete":true,"exit_code":255}
+{"time":"2026-03-29T20:31:22.71101211+05:30","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-03-29T20:31:22.711287923+05:30","level":"INFO","msg":"handler: closed"}
+{"time":"2026-03-29T20:31:22.711491801+05:30","level":"INFO","msg":"sender: closed"}
+{"time":"2026-03-29T20:31:22.711517888+05:30","level":"INFO","msg":"stream: closed"}

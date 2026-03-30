@@ -1,0 +1,35 @@
+============================================================
+Task 2 – BILSTM Results
+============================================================
+
+Training History:
+  Epoch   1 | Train Loss: 7.0593 | Val Loss: 6.0651 | Val PPL: 430.56
+  Epoch   2 | Train Loss: 5.7790 | Val Loss: 5.4259 | Val PPL: 227.22
+  Epoch   3 | Train Loss: 5.3262 | Val Loss: 5.2113 | Val PPL: 183.34
+  Epoch   4 | Train Loss: 5.0930 | Val Loss: 5.0639 | Val PPL: 158.21
+  Epoch   5 | Train Loss: 4.9306 | Val Loss: 4.9399 | Val PPL: 139.76
+  Epoch   6 | Train Loss: 4.7881 | Val Loss: 4.8764 | Val PPL: 131.16
+  Epoch   7 | Train Loss: 4.6695 | Val Loss: 4.8013 | Val PPL: 121.67
+  Epoch   8 | Train Loss: 4.5933 | Val Loss: 4.7785 | Val PPL: 118.92
+  Epoch   9 | Train Loss: 4.5139 | Val Loss: 4.7651 | Val PPL: 117.34
+  Epoch  10 | Train Loss: 4.4387 | Val Loss: 4.7263 | Val PPL: 112.87
+  Epoch  11 | Train Loss: 4.3506 | Val Loss: 4.6801 | Val PPL: 107.78
+  Epoch  12 | Train Loss: 4.3001 | Val Loss: 4.6481 | Val PPL: 104.39
+  Epoch  13 | Train Loss: 4.2434 | Val Loss: 4.6153 | Val PPL: 101.02
+  Epoch  14 | Train Loss: 4.2032 | Val Loss: 4.6156 | Val PPL: 101.05
+  Epoch  15 | Train Loss: 4.1522 | Val Loss: 4.6377 | Val PPL: 103.31
+  Epoch  16 | Train Loss: 4.1281 | Val Loss: 4.5822 | Val PPL: 97.72
+  Epoch  17 | Train Loss: 4.0866 | Val Loss: 4.6445 | Val PPL: 104.01
+  Epoch  18 | Train Loss: 4.0689 | Val Loss: 4.5694 | Val PPL: 96.48
+  Epoch  19 | Train Loss: 4.0557 | Val Loss: 4.5583 | Val PPL: 95.42
+  Epoch  20 | Train Loss: 4.0571 | Val Loss: 4.5961 | Val PPL: 99.09
+
+Test Loss: 4.5677
+Test Perplexity: 96.32
+
+Sample Predictions:
+  Context: meant a great <MASK> <EOS> while <UNK> | True: deal | Pred: deal
+  Context: vote <EOS> it <MASK> not care what | True: did | Pred: did
+  Context: bank <EOS> a <MASK> electric heater <MASK> | True: portable | Pred: <UNK>
+  Context: at <MASK> pleasantly and said | True: <UNK> | Pred: <UNK>
+  Context: of the <UNK> <MASK> <EOS> it <MASK> | True: opera | Pred: <UNK>

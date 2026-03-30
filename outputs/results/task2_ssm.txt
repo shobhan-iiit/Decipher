@@ -1,0 +1,26 @@
+============================================================
+Task 2 – SSM Results
+============================================================
+
+Training History:
+  Epoch   1 | Train Loss: 7.0439 | Val Loss: 5.9496 | Val PPL: 383.60
+  Epoch   2 | Train Loss: 5.7400 | Val Loss: 5.6990 | Val PPL: 298.58
+  Epoch   3 | Train Loss: 5.4033 | Val Loss: 5.6275 | Val PPL: 277.98
+  Epoch   4 | Train Loss: 5.1756 | Val Loss: 5.6250 | Val PPL: 277.27
+  Epoch   5 | Train Loss: 5.0010 | Val Loss: 5.6519 | Val PPL: 284.84
+  Epoch   6 | Train Loss: 4.8658 | Val Loss: 5.6889 | Val PPL: 295.58
+  Epoch   7 | Train Loss: 4.7551 | Val Loss: 5.7208 | Val PPL: 305.16
+  Epoch   8 | Train Loss: 4.6580 | Val Loss: 5.7625 | Val PPL: 318.13
+  Epoch   9 | Train Loss: 4.5727 | Val Loss: 5.8003 | Val PPL: 330.41
+  Epoch  10 | Train Loss: 4.4945 | Val Loss: 5.8379 | Val PPL: 343.07
+  Epoch  11 | Train Loss: 4.4238 | Val Loss: 5.8707 | Val PPL: 354.50
+
+Test Loss: 5.6222
+Test Perplexity: 276.49
+
+Sample Predictions:
+  be <UNK>
+  his mother on the <UNK> window so <UNK> for the <UNK> of the santa cruz run she had seen a <UNK> and <UNK> a little busy day
+  two games and cats
+  i get rid of the edges of the back series and <UNK>
+  if anything is to play as the <UNK> of the <UNK> and <UNK> of the <UNK> <UNK> <UNK> and <UNK> probation

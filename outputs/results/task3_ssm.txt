@@ -1,0 +1,444 @@
+======================================================================
+  TASK 3: ERROR CORRECTION RESULTS (LM = SSM)
+======================================================================
+
+
+──────────────────────────────────────────────────────────────────────
+  Cipher: data/cipher_00.txt
+──────────────────────────────────────────────────────────────────────
+
+  [Decryption Only]
+    character_accuracy            : 0.915954
+    word_accuracy                 : 0.794602
+    avg_levenshtein               : 14.468800
+    bleu                          : 0.580401
+    rouge1_precision              : 0.796110
+    rouge1_recall                 : 0.796147
+    rouge1_f1                     : 0.796128
+    rouge2_precision              : 0.706243
+    rouge2_recall                 : 0.706276
+    rouge2_f1                     : 0.706258
+    rougeL_precision              : 0.795821
+    rougeL_recall                 : 0.795858
+    rougeL_f1                     : 0.795839
+
+  [Decryption + SSM]
+    character_accuracy            : 0.819681
+    word_accuracy                 : 0.780342
+    avg_levenshtein               : 15.704600
+    bleu                          : 0.549124
+    rouge1_precision              : 0.782407
+    rouge1_recall                 : 0.782444
+    rouge1_f1                     : 0.782425
+    rouge2_precision              : 0.678242
+    rouge2_recall                 : 0.678275
+    rouge2_f1                     : 0.678258
+    rougeL_precision              : 0.781634
+    rougeL_recall                 : 0.781670
+    rougeL_f1                     : 0.781651
+
+
+──────────────────────────────────────────────────────────────────────
+  Cipher: data/cipher_01.txt
+──────────────────────────────────────────────────────────────────────
+
+  [Decryption Only]
+    character_accuracy            : 0.800096
+    word_accuracy                 : 0.479752
+    avg_levenshtein               : 25.482800
+    bleu                          : 0.153156
+    rouge1_precision              : 0.486175
+    rouge1_recall                 : 0.487009
+    rouge1_f1                     : 0.486572
+    rouge2_precision              : 0.224146
+    rouge2_recall                 : 0.224539
+    rouge2_f1                     : 0.224334
+    rougeL_precision              : 0.485411
+    rougeL_recall                 : 0.486243
+    rougeL_f1                     : 0.485807
+
+  [Decryption + SSM]
+    character_accuracy            : 0.755749
+    word_accuracy                 : 0.478258
+    avg_levenshtein               : 25.912800
+    bleu                          : 0.152076
+    rouge1_precision              : 0.485294
+    rouge1_recall                 : 0.486126
+    rouge1_f1                     : 0.485690
+    rouge2_precision              : 0.222566
+    rouge2_recall                 : 0.222954
+    rouge2_f1                     : 0.222751
+    rougeL_precision              : 0.484034
+    rougeL_recall                 : 0.484863
+    rougeL_f1                     : 0.484428
+
+
+──────────────────────────────────────────────────────────────────────
+  Cipher: data/cipher_02.txt
+──────────────────────────────────────────────────────────────────────
+
+  [Decryption Only]
+    character_accuracy            : 0.720582
+    word_accuracy                 : 0.349676
+    avg_levenshtein               : 33.758800
+    bleu                          : 0.055859
+    rouge1_precision              : 0.357359
+    rouge1_recall                 : 0.358630
+    rouge1_f1                     : 0.357941
+    rouge2_precision              : 0.103428
+    rouge2_recall                 : 0.103740
+    rouge2_f1                     : 0.103576
+    rougeL_precision              : 0.356480
+    rougeL_recall                 : 0.357748
+    rougeL_f1                     : 0.357060
+
+  [Decryption + SSM]
+    character_accuracy            : 0.694529
+    word_accuracy                 : 0.349802
+    avg_levenshtein               : 33.956400
+    bleu                          : 0.056273
+    rouge1_precision              : 0.357926
+    rouge1_recall                 : 0.359199
+    rouge1_f1                     : 0.358509
+    rouge2_precision              : 0.103766
+    rouge2_recall                 : 0.104078
+    rouge2_f1                     : 0.103914
+    rougeL_precision              : 0.356725
+    rougeL_recall                 : 0.357993
+    rougeL_f1                     : 0.357306
+
+
+──────────────────────────────────────────────────────────────────────
+  Cipher: data/cipher_03.txt
+──────────────────────────────────────────────────────────────────────
+
+  [Decryption Only]
+    character_accuracy            : 0.649820
+    word_accuracy                 : 0.269859
+    avg_levenshtein               : 41.098400
+    bleu                          : 0.023956
+    rouge1_precision              : 0.278158
+    rouge1_recall                 : 0.279429
+    rouge1_f1                     : 0.278750
+    rouge2_precision              : 0.051887
+    rouge2_recall                 : 0.052082
+    rouge2_f1                     : 0.051982
+    rougeL_precision              : 0.276917
+    rougeL_recall                 : 0.278181
+    rougeL_f1                     : 0.277506
+
+  [Decryption + SSM]
+    character_accuracy            : 0.627414
+    word_accuracy                 : 0.270060
+    avg_levenshtein               : 41.220400
+    bleu                          : 0.025016
+    rouge1_precision              : 0.278751
+    rouge1_recall                 : 0.280026
+    rouge1_f1                     : 0.279345
+    rouge2_precision              : 0.052487
+    rouge2_recall                 : 0.052686
+    rouge2_f1                     : 0.052583
+    rougeL_precision              : 0.277209
+    rougeL_recall                 : 0.278474
+    rougeL_f1                     : 0.277798
+
+
+──────────────────────────────────────────────────────────────────────
+  Cipher: data/cipher_04.txt
+──────────────────────────────────────────────────────────────────────
+
+  [Decryption Only]
+    character_accuracy            : 0.593197
+    word_accuracy                 : 0.225150
+    avg_levenshtein               : 47.194600
+    bleu                          : 0.010993
+    rouge1_precision              : 0.232669
+    rouge1_recall                 : 0.233909
+    rouge1_f1                     : 0.233243
+    rouge2_precision              : 0.031279
+    rouge2_recall                 : 0.031412
+    rouge2_f1                     : 0.031343
+    rougeL_precision              : 0.231467
+    rougeL_recall                 : 0.232698
+    rougeL_f1                     : 0.232036
+
+  [Decryption + SSM]
+    character_accuracy            : 0.573669
+    word_accuracy                 : 0.225458
+    avg_levenshtein               : 47.278200
+    bleu                          : 0.011303
+    rouge1_precision              : 0.233346
+    rouge1_recall                 : 0.234587
+    rouge1_f1                     : 0.233921
+    rouge2_precision              : 0.031767
+    rouge2_recall                 : 0.031899
+    rouge2_f1                     : 0.031831
+    rougeL_precision              : 0.231872
+    rougeL_recall                 : 0.233102
+    rougeL_f1                     : 0.232441
+
+
+======================================================================
+  SAMPLE PREDICTIONS
+======================================================================
+
+
+  --- data/cipher_00.txt ---
+
+  Sample 1:
+    Reference  : The Fulton County Grand Jury said Friday an investigation of Atlantas recent primary election produced no evidence that ...
+    Decrypted  : The Fulton County Drand Sury said Friday an investigation of Atlantas recent primary election produedd eo epidente thet ...
+    Corrected  : The Fulton County Drand Sury said Friday an investigation of Atlantas recent primary election produedd eo epidente thet ...
+
+  Sample 2:
+    Reference  : The jury further said in termend presentments that the City Executive Committee which had overall charge of the election...
+    Decrypted  : The jury further said in termend presentments that the City Cxecutive Sommittee which had overall charhe of the election...
+    Corrected  : The jury further said in termend presentments that the City Cxecutive Sommittee which had overall charhe of the election...
+
+  Sample 3:
+    Reference  : The SeptemberOctober term jury had been charged by Fulton Superior Court Judge Durwood Pye to investigate reports of pos...
+    Decrypted  : The September ctoeer term bury had been charged by Aulton Superior Court Cudge Muruooe Cle to investitate relorta of per...
+    Corrected  : The September ctoeer term bury had been charged by Aulton Superior Court Cudge Muruooe Cle to investitate relorta of per...
+
+  Sample 4:
+    Reference  : Only a relative handful of such reports was received the jury said considering the widespread interest in the election t...
+    Decrypted  : Only a relative handful of such reports was received the lury said considering the widespread interest in the election t...
+    Corrected  : Only a relative handful of such reports was received the lury said considering the widespread interest in the election t...
+
+  Sample 5:
+    Reference  : The jury said it did find that many of Georgias registration and election laws are outmoded or inadequate and often ambi...
+    Decrypted  : The jury said it did find that many of Ieorgias registration and election laws are outmoded or inadelsate and often armi...
+    Corrected  : The jury said it did find that many of Ieorgias registration and election laws are outmoded or inadelsate and often armi...
+
+  Sample 6:
+    Reference  : It recommended that Fulton legislators act to have these laws studied and revised to the end of modernizing and improvin...
+    Decrypted  : It recommended that Fulton legislators act to have these laws studied and revised to the end of moderniving and improtin...
+    Corrected  : It recommended that Fulton legislators act to have these laws studied and revised to the end of the and improting them
+
+  Sample 7:
+    Reference  : The grand jury commented on a number of other topics among them the Atlanta and Fulton County purchasing departments whi...
+    Decrypted  : The grand jury commented on a number of other topics among them the Atlanta and Iulton Sounty purthasing desartments whi...
+    Corrected  : The grand jury commented on a number of other topics among the the Atlanta and Iulton Sounty purthasing desartments whic...
+
+  Sample 8:
+    Reference  : Merger proposed
+    Decrypted  : Merger proposed
+    Corrected  : Merger proposed
+
+  Sample 9:
+    Reference  : However the jury said it believes these two offices should be combined to achieve greater efficiency and reduce the cost...
+    Decrypted  : However the jury said it believes these two offices should be combined to achieve greater efficiency and reduce the cost...
+    Corrected  : However the jury said it believes that two offices should be combined to achieve greater efficiency and reduce the cost ...
+
+  Sample 10:
+    Reference  : The City Purchasing Department the jury said is lacking in experienced clerical personnel as a result of city personnel ...
+    Decrypted  : The City Purchasing Department the mury said is lacking in experienced clerical personnel as a result of riti persontel ...
+    Corrected  : The City Purchasing Department the mury said is lacking in experienced clerical personnel as a result of riti persontel ...
+
+  --- data/cipher_01.txt ---
+
+  Sample 1:
+    Reference  : The Fulton County Grand Jury said Friday an investigation of Atlantas recent primary election produced no evidence that ...
+    Decrypted  : The Fulton Copooy Crand Sury said Friday an invesyvbytiop of Atlantas recent pridary eleceion produedd eo ppidedse tott ...
+    Corrected  : The Fulton Copooy Crand Sury said Friday an invesyvbytiop of Atlantas recent pridary eleceion produedd eo ppidedse tott ...
+
+  Sample 2:
+    Reference  : The jury further said in termend presentments that the City Executive Committee which had overall charge of the election...
+    Decrypted  : The jury jurther said in twavend presrctments gaet the Cily Crecutive fommittee wivch had overall charhe of the elecsiin...
+    Corrected  : The jury jurther said in twavend presrctments gaet the Cily Crecutive fommittee wivch had overall charhe of the elecsiin...
+
+  Sample 3:
+    Reference  : The SeptemberOctober term jury had been charged by Fulton Superior Court Judge Durwood Pye to investigate reports of pos...
+    Decrypted  : The SepjjhcedPcpoeer gtrm bury mad been charged Iy Bultop Superior Court Pudge Muruood Cre to investitate renprta lo per...
+    Corrected  : The SepjjhcedPcpoeer gtrm bury mad been charged Iy Bultop Superior Court Pudge Muruood Cre to investitate renprta lo per...
+
+  Sample 4:
+    Reference  : Only a relative handful of such reports was received the jury said considering the widespread interest in the election t...
+    Decrypted  : Only v jtlatigg hanabul of sudh reporws wav rdceived the lury said consideriig the widespread interest in the emection t...
+    Corrected  : Only v jtlatigg hanabul of sudh reporws wav rdceived the lury said consideriig the widespread interest in the emection t...
+
+  Sample 5:
+    Reference  : The jury said it did find that many of Georgias registration and election laws are outmoded or inadequate and often ambi...
+    Decrypted  : The irry sixd it did find that many of Ieorgias registrtoron and electioE Saws pre outmoded or hnedelsate ofd often armi...
+    Corrected  : The irry sixd it did not that many of Ieorgias registrtoron and electioE Saws pre outmoded or hnedelsate ofd often armig...
+
+  Sample 6:
+    Reference  : It recommended that Fulton legislators act to have these laws studied and revised to the end of modernizing and improvin...
+    Decrypted  : It revommenmed tslt Fulton legislabors act to hape these laws studied and exvised to the end of mSeerniviiv and improtin...
+    Corrected  : It revommenmed tslt Fulton legislabors act to hape these laws studied and exvised to the end of the and improting Choe
+
+  Sample 7:
+    Reference  : The grand jury commented on a number of other topics among them the Atlanta and Fulton County purchasing departments whi...
+    Decrypted  : The grand juky cojyentee oe a number of other topicB among thiz the Atlanta and Iulton Sounty purchaousg weuartmerts whi...
+    Corrected  : The grand juky cojyentee oe a number of other topicB among the the Atlanta and Iulton Sounty purchaousg weuartmerts whic...
+
+  Sample 8:
+    Reference  : Merger proposed
+    Decrypted  : Merger Sropcre 
+    Corrected  : Merger Sropcre
+
+  Sample 9:
+    Reference  : However the jury said it believes these two offices should be combined to achieve greater efficiency and reduce the cost...
+    Decrypted  : However yne jury said it belfevvA these dno offices sroula be combiped to achieve greater efficiecty and reduce the cost...
+    Corrected  : However yne jury said it belfevvA these dno offices sroula be combiped to achieve greater efficiecty and reduce the cost...
+
+  Sample 10:
+    Reference  : The City Purchasing Department the jury said is lacking in experienced clerical personnel as a result of city personnel ...
+    Decrypted  : The City Pudchasing Dvwartment the mucf daid is lattwng in experizyced clerisSl persynnel as a glsult of citi eursonten ...
+    Corrected  : The City Pudchasing Dvwartment the mucf daid is lattwng in experizyced clerisSl persynnel as a glsult of citi eursonten ...
+
+  --- data/cipher_02.txt ---
+
+  Sample 1:
+    Reference  : The Fulton County Grand Jury said Friday an investigation of Atlantas recent primary election produced no evidence that ...
+    Decrypted  : The Julton CtunsL Dfkld Bury saoS Frieay an investigapira of mthsntad rececl priAfer eltutt n prodieed eo epidetse that ...
+    Corrected  : The Julton CtunsL Dfkld Bury saoS Frieay an investigapira of mthsntad rececl priAfer eltutt n prodieed eo epidetse that ...
+
+  Sample 2:
+    Reference  : The jury further said in termend presentments that the City Executive Committee which had overall charge of the election...
+    Decrypted  : The jury further said is tepmend presentobnts that mlk City Ctecutive SompSttee which ahd overaii prarhe of tii ppeotirg...
+    Corrected  : The jury further said is tepmend presentobnts that mlk City Ctecutive SompSttee which ahd overaii prarhe of tii ppeotirg...
+
+  Sample 3:
+    Reference  : The SeptemberOctober term jury had been charged by Fulton Superior Court Judge Durwood Pye to investigate reports of pos...
+    Decrypted  : The vDjyzAbeckcthier term buru tad been chargeS by Sulton Superior Cdurt CeCoe MuruiSr Cre to ilneslituie rhetsha iS prs...
+    Corrected  : The vDjyzAbeckcthier term buru tad been chargeS by Sulton Superior Cdurt CeCoe MuruiSr Cre to ilneslituie rhetsha iS prs...
+
+  Sample 4:
+    Reference  : Only a relative handful of such reports was received the jury said considering the widespread interest in the election t...
+    Decrypted  : Only a reoztngg handful of such reports was receibeb bhe lury sumd cobyicerift the wtdespread inegrest in the election t...
+    Corrected  : Only a reoztngg handful of such reports was receibeb bhe lury sumd cobyicerift the wtdespread inegrest in the election t...
+
+  Sample 5:
+    Reference  : The jury said it did find that many of Georgias registration and election laws are outmoded or inadequate and often ambi...
+    Decrypted  : The juky said it did jBnd Ihat many lf Beorgtas rhgistratitt tnd elecinon lCws age outmoeuh oi gnadelsaAe anc often armi...
+    Corrected  : The juky said it did jBnd Ihat many lf Beorgtas rhgistratitt tnd elecinon lCws age outmoeuh oi gnadelsaAe anc often armi...
+
+  Sample 6:
+    Reference  : It recommended that Fulton legislators act to have these laws studied and revised to the end of modernizing and improvin...
+    Decrypted  : It recommxfdmd ahat FulPon wlpdnlatovy act to eaea these larf studied and rMmised to thd enS of modernbyAum and imihotin...
+    Corrected  : It recommxfdmd ahat FulPon wlpdnlatovy act to eaea these larf studied and rMmised to thd enS of modernbyAum and imihotin...
+
+  Sample 7:
+    Reference  : The grand jury commented on a number of other topics among them the Atlanta and Fulton County purchasing departments whi...
+    Decrypted  : The grald jury cmdavnted op a nSmbjr of othea topics amung them the Atlinta and Crltea Cuunyy purchasine deuaipments whi...
+    Corrected  : The grald jury cmdavnted op a nSmbjr of othea topics amung them the Atlinta and Crltea Cuunyy purchasine deuaipments whi...
+
+  Sample 8:
+    Reference  : Merger proposed
+    Decrypted  : Merger prknypid
+    Corrected  : Merger prknypid
+
+  Sample 9:
+    Reference  : However the jury said it believes these two offices should be combined to achieve greater efficiency and reduce the cost...
+    Decrypted  : However ihe jpry said it believSs thehv two offeois should be aocsined to achieve greSfei tafibeency and reduce the cnCC...
+    Corrected  : However ihe jpry said it believSs thehv two offeois should be aocsined to achieve greSfei tafibeency and reduce the cnCC...
+
+  Sample 10:
+    Reference  : The City Purchasing Department the jury said is lacking in experienced clerical personnel as a result of city personnel ...
+    Decrypted  : The City Purchasing Dnpartmknt the gSrp soed is lacking in expeximyobd clerical persinnel ho a hesult cr rdty pArsoeetl ...
+    Corrected  : The City Purchasing Dnpartmknt the gSrp soed is lacking in expeximyobd clerical persinnel ho a hesult cr rdty pArsoeetl ...
+
+  --- data/cipher_03.txt ---
+
+  Sample 1:
+    Reference  : The Fulton County Grand Jury said Friday an investigation of Atlantas recent primary election produced no evidence that ...
+    Decrypted  : The FumjzI CounDy Hxand eyrp said Friday an vtmeatigamedn op AtlaKbas receCt prvmory elecnion arodeded eo ppadaese totS ...
+    Corrected  : The FumjzI CounDy Hxand eyrp said Friday an vtmeatigamedn op AtlaKbas receCt prvmory elecnion arodeded eo ppadaese totS ...
+
+  Sample 2:
+    Reference  : The jury further said in termend presentments that the City Executive Committee which had overall charge of the election...
+    Decrypted  : The juey furtrar saxd in tervCrd rxjnanytovSl ohat she Cumc SrenctiSe SomSiecba whicl hea oveeati charae Fo han ppecsios...
+    Corrected  : The juey furtrar saxd in tervCrd rxjnanytovSl ohat she Cumc SrenctiSe SomSiecba whicl hea oveeati charae Fo han ppecsios...
+
+  Sample 3:
+    Reference  : The SeptemberOctober term jury had been charged by Fulton Superior Court Judge Durwood Pye to investigate reports of pos...
+    Decrypted  : The September ntleer wehr tuly had bern chircmd Ay Buvron Synerior Court Cudoe Airuoor Cre ro SAwecsatute relorta of per...
+    Corrected  : The September ntleer wehr tuly had bern chircmd Ay Buvron Synerior Court Cudoe Airuoor Cre ro SAwecsatute relorta of per...
+
+  Sample 4:
+    Reference  : Only a relative handful of such reports was received the jury said considering the widespread interest in the election t...
+    Decrypted  : Only a nelnfave quudful of sryh repoSts was received the ffgy sars coliidering the wigbsyiemd iovCredS in the thetsSin t...
+    Corrected  : Only a nelnfave quudful of sryh repoSts was received the ffgy sars coliidering the wigbsyiemd iovCredS in the thetsSin t...
+
+  Sample 5:
+    Reference  : The jury said it did find that many of Georgias registration and election laws are outmoded or inadequate and often ambi...
+    Decrypted  : The jury said it dif frnk Ahat gony of SSoSgizs rtyisCbaomhn and uobttioE iahs are ontrAdid or ipautSovth and uriet ayci...
+    Corrected  : The jury said it dif frnk Ahat gony of SSoSgizs rtyisCbaomhn and uobttioE iahs are ontrAdid or ipautSovth and uriet ayci...
+
+  Sample 6:
+    Reference  : It recommended that Fulton legislators act to have these laws studied and revised to the end of modernizing and improvin...
+    Decrypted  : It jmcfmmeFdf  tmai Fulgco lellslstors act of have arese luws studied rSd roveied ti heS end of dndArnivipn and Irpiatin...
+    Corrected  : It jmcfmmeFdf tmai Fulgco lellslstors act of have arese luws studied rSd roveied ti heS end of dndArnivipn and Irpiating...
+
+  Sample 7:
+    Reference  : The grand jury commented on a number of other topics among them the Atlanta and Fulton County purchasing departments whi...
+    Decrypted  : The granq ycry coiCentea dn a MujSir of psher topics among mSem mSi Atlvetk adv Arlton Sounty wruchising desarttents whi...
+    Corrected  : The granq ycry coiCentea dn a MujSir of psher topics among the mSi Atlvetk adv Arlton Sounty wruchising desarttents whic...
+
+  Sample 8:
+    Reference  : Merger proposed
+    Decrypted  : Merger hadugp d
+    Corrected  : Merger hadugp d
+
+  Sample 9:
+    Reference  : However the jury said it believes these two offices should be combined to achieve greater efficiency and reduce the cost...
+    Decrypted  : However Mhe jury haif iF bwlieqka teise tsC oldifes shpbld be combeafd tm actroee IrecSmr ogficlence and rhCcie wou aost...
+    Corrected  : However Mhe jury haif iF bwlieqka teise tsC oldifes shpbld be combeafd tm actroee IrecSmr ogficlence and rhCcie wou aost...
+
+  Sample 10:
+    Reference  : The City Purchasing Department the jury said is lacking in experienced clerical personnel as a result of city personnel ...
+    Decrypted  : The Aity Pcpnhasing DMairkgeng tse murt sayd gB lacbing wf efSeriedred vcungeal auryonnle aa t ytlglt of mrti yienaAnew ...
+    Corrected  : The Aity Pcpnhasing DMairkgeng tse murt sayd gB lacbing wf efSeriedred vcungeal auryonnle aa t ytlglt of mrti yienaAnew ...
+
+  --- data/cipher_04.txt ---
+
+  Sample 1:
+    Reference  : The Fulton County Grand Jury said Friday an investigation of Atlantas recent primary election produced no evidence that ...
+    Decrypted  : The Fqlton Cpanty Sravd Bvcy scad SsildS an icvesivgttrmp wo Astantas splyne larmdry mlumtErn aplderen eo ppisense thet ...
+    Corrected  : The Fqlton Cpanty Sravd Bvcy scad SsildS an icvesivgttrmp wo Astantas splyne larmdry mlumtErn aplderen eo ppisense thet ...
+
+  Sample 2:
+    Reference  : The jury further said in termend presentments that the City Executive Committee which had overall charge of the election...
+    Decrypted  : The juph fursghb sCid iv tegdznd prbsentm nds thac thb City Crfyutive SlfrimSde wAoch hCe flarall ciaric oo the plecSion...
+    Corrected  : The juph fursghb sCid iv tegdznd prbsentm nds thac thb City Crfyutive SlfrimSde wAoch hCe flarall ciaric oo the plecSion...
+
+  Sample 3:
+    Reference  : The SeptemberOctober term jury had been charged by Fulton Superior Court Judge Durwood Pye to investigate reports of pos...
+    Decrypted  : The SypriubBivkoover gdrf bvry tat gtfs ycxrgpl dy Brlein SlyTriao Ciiit McSob SAefuoS Cre fo inleesattse ulllitt of ert...
+    Corrected  : The SypriubBivkoover gdrf bvry tat gtfs ycxrgpl dy Brlein SlyTriao Ciiit McSob SAefuoS Cre fo inleesattse ulllitt of ert...
+
+  Sample 4:
+    Reference  : Only a relative handful of such reports was received the jury said considering the widespread interest in the election t...
+    Decrypted  : Only a ddzxtLvf handfsf of sudh khponSs wgl regmivei the lxry said constAhring ite livispcAad wntetevn rh ere eleAtbin r...
+    Corrected  : Only a ddzxtLvf handfsf of sudh khponSs wgl regmivei the lxry said constAhring ite livispcAad wntetevn rh ere eleAtbin r...
+
+  Sample 5:
+    Reference  : The jury said it did find that many of Georgias registration and election laws are outmoded or inadequate and often ambi...
+    Decrypted  : The jurg stiv Bt hir find heas mazm ot Ircdgias drgmatraedoe Snd hlectpyn Smhs are lAameSeu oh wiseeAuaye and often armi...
+    Corrected  : The jurg stiv Bt hir find heas mazm ot Ircdgias drgmatraedoe Snd hlectpyn Smhs are lAameSeu oh wiseeAuaye and often armi...
+
+  Sample 6:
+    Reference  : It recommended that Fulton legislators act to have these laws studied and revised to the end of modernizing and improvin...
+    Decrypted  : It rfivsjeubfd thot Fulton Wdgrmutmors act to havw ahefn aaws tsudied snd wvmisbi to the els of moeernivAng and IdSropni...
+    Corrected  : It rfivsjeubfd thot Fulton Wdgrmutmors act to havw ahefn aaws tsudied snd wvmisbi to the els of moeernivAng and IdSropni...
+
+  Sample 7:
+    Reference  : The grand jury commented on a number of other topics among them the Atlanta and Fulton County purchasing departments whi...
+    Decrypted  : The granq jlkd coimaLeqd on a nCiter df oChew hApics amonl ttoe rye Atlanta add ralmtd jouioI purchasing doAlrtmemnS Chi...
+    Corrected  : The granq jlkd coimaLeqd on a nCiter df oChew hApics amonl ttoe rye Atlanta add ralmtd jouioI purchasing doAlrtmemnS Chi...
+
+  Sample 8:
+    Reference  : Merger proposed
+    Decrypted  : Merger pjxkzaed
+    Corrected  : Merger pjxkzaed
+
+  Sample 9:
+    Reference  : However the jury said it believes these two offices should be combined to achieve greater efficiency and reduce the cost...
+    Decrypted  : However the juvb sacv jt bblirvrs whbwB tyo cffieis rroufd bd Sabeivsd to achieve greatyo ioovclndsy and rMduce the dost...
+    Corrected  : However the juvb sacv jt bblirvrs whbwB tyo cffieis rroufd bd Sabeivsd to achieve greatyo ioovclndsy and rMduce the dost...
+
+  Sample 10:
+    Reference  : The City Purchasing Department the jury said is lacking in experienced clerical personnel as a result of city personnel ...
+    Decrypted  : The LLph PurcensinD Department ufa mucy said cp hkcking wo eSioFienrSd clariSal perSonlle an t geosht of sidi hhrsaoned ...
+    Corrected  : The LLph PurcensinD Department ufa mucy said cp hkcking wo eSioFienrSd clariSal perSonlle an t geosht of sidi hhrsaoned ...
