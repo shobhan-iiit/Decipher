@@ -1,0 +1,37 @@
+# Task 1: RNN Cipher Decryption
+
+plain_file: "data/plain.txt"
+cipher_file: "data/cipher_00.txt"
+space_token: "9"
+seed: 42
+
+train_ratio: 0.80
+val_ratio: 0.10
+max_seq_len: 256
+batch_size: 256
+num_workers: 4
+
+model:
+  embed_dim: 128
+  hidden_dim: 512
+  num_layers: 2
+  dropout: 0.1
+
+training:
+  epochs: 25
+  learning_rate: 0.001
+  lr_step_size: 15
+  lr_gamma: 0.5
+  clip_grad: 1.0
+  label_smoothing: 0.0
+  patience: 8
+
+checkpoint_dir: "checkpoints/task1"
+
+wandb:
+  enabled: true
+  project: "inlp-a3"
+
+huggingface:
+  enabled: true
+  repo_id: "Shobh45/inlp_task2"
