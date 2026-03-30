@@ -1,0 +1,38 @@
+# BiLSTM for Masked Language Modeling
+model:
+  name: bilstm
+  embedding_dim: 256
+  hidden_dim: 512
+  n_layers: 2
+  dropout: 0.15
+
+data:
+  seq_len: 128
+  max_vocab: 15000
+  min_freq: 2
+  mask_prob: 0.15
+
+training:
+  batch_size: 64
+  lr: 1e-3
+  weight_decay: 0.01
+  epochs: 20
+  patience: 7
+  grad_clip: 1.0
+  label_smoothing: 0.02
+  warmup_steps: 300
+  num_workers: 2
+
+logging:
+  wandb_project: inlp-a3-task2
+  wandb_run_name: bilstm-mlm
+  log_every: 50
+
+paths:
+  data_file: data/plain.txt
+  output_dir: outputs
+  results_file: outputs/results/task2_bilstm.txt
+
+huggingface:
+  enabled: true
+  repo_id: "Shobh45/inlp_task2"
