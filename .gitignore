@@ -17,4 +17,4 @@ outputs/
 wandb/
 
 # Environment variables
-.env
+# .env (removed from ignore per user request)
