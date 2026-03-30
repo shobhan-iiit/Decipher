@@ -102,5 +102,5 @@ uv run main.py task3_bilstm --mode evaluate
 - **Error Correction**: BLEU, ROUGE scores, and relative accuracy improvements.
 
 ---
-**Author:** [Your Name / Roll Number]  
-**Deadline:** 27th March 2026 (Extended to 30th March)
+**Author:** [Shobhan Parida 2025201043]  
+**Deadline:** 30th March
