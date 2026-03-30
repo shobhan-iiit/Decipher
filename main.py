@@ -1,6 +1,10 @@
 import argparse
 import os
 import sys
+from dotenv import load_dotenv
+
+# Load environment variables from .env if present
+load_dotenv()
 
 # Define task registry
 REGISTRY = {
