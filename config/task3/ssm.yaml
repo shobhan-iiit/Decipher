@@ -1,0 +1,68 @@
+# Task 3: Error correction using LSTM decryption + SSM (NWP) language model
+
+# ── Data paths ──
+plain_file: "data/plain.txt"
+cipher_files:
+  - "data/cipher_00.txt"
+  - "data/cipher_01.txt"
+  - "data/cipher_02.txt"
+  - "data/cipher_03.txt"
+  - "data/cipher_04.txt"
+space_token: "9"
+
+# ── Decryption model (Task 1 LSTM) ──
+decryption:
+  cell_type: "lstm"
+  model:
+    embed_dim: 128
+    hidden_dim: 512
+    num_layers: 2
+    dropout: 0.1
+
+# ── Language model (Task 2 SSM for NWP) ──
+language_model:
+  type: "ssm"
+  model:
+    embedding_dim: 256
+    hidden_dim: 512
+    state_dim: 64
+    n_layers: 4
+    dropout: 0.1
+
+# ── Correction parameters ──
+correction:
+  lm_weight: 0.6            # weight given to LM score vs decryption confidence
+  confidence_threshold: 0.5  # minimum LM confidence to accept a replacement
+  top_k: 10                  # number of candidates from LM
+  context_window: 128        # context window size for LM
+
+# ── Data processing ──
+data:
+  max_seq_len: 256
+  seq_len: 128
+  max_vocab: 15000
+  batch_size: 256
+  num_workers: 4
+  train_ratio: 0.80
+  val_ratio: 0.10
+  seed: 42
+  max_eval_samples: 5000   # Limit samples for faster Task 3 evaluation (set to null for all)
+
+# ── HuggingFace ──
+huggingface:
+  enabled: true
+  repo_id: "Shobh45/inlp_task2"
+  decryption_checkpoint: "task1_lstm_best.pt"
+  lm_checkpoint: "task2_ssm_best.pt"
+  lm_vocab: "task2_ssm_vocab.txt"
+
+# ── Output ──
+output:
+  results_file: "outputs/results/task3_ssm.txt"
+  plots_dir: "outputs/plots"
+
+
+# ── WandB ──
+wandb:
+  enabled: false
+  project: "inlp-a3"
