@@ -15,11 +15,11 @@ from torch.utils.data import Dataset
 # ──────────────────────────────────────────────
 # Special tokens
 # ──────────────────────────────────────────────
-PAD_TOKEN = "<PAD>"
-UNK_TOKEN = "<UNK>"
-SOS_TOKEN = "<SOS>"
-EOS_TOKEN = "<EOS>"
-MASK_TOKEN = "<MASK>"
+PAD_TOKEN = "<PAD>" #padding token
+UNK_TOKEN = "<UNK>" #unknown word
+SOS_TOKEN = "<SOS>" #start of sentence
+EOS_TOKEN = "<EOS>" #end of sentence
+MASK_TOKEN = "<MASK>" #mask token
 
 SPECIAL_TOKENS = [PAD_TOKEN, UNK_TOKEN, SOS_TOKEN, EOS_TOKEN, MASK_TOKEN]
 
@@ -38,7 +38,7 @@ class Vocabulary:
         self._built = False
 
     def build(self, sentences: List[List[str]]) -> "Vocabulary":
-        counter: Counter = Counter()
+        counter: Counter = Counter() # I:2, love:2, NLP:1, AI:1
         for sent in sentences:
             counter.update(sent)
 
@@ -57,7 +57,7 @@ class Vocabulary:
 
     def encode(self, tokens: List[str]) -> List[int]:
         unk = self.word2idx[UNK_TOKEN]
-        return [self.word2idx.get(t, unk) for t in tokens]
+        return [self.word2idx.get(t, unk) for t in tokens] #"I love NLP" → [5, 10, 23]
 
     def decode(self, ids: List[int]) -> List[str]:
         return [self.idx2word[i] if i < len(self.idx2word) else UNK_TOKEN for i in ids]
@@ -149,23 +149,39 @@ class NWPDataset(Dataset):
     Returns (input, target) where target = input shifted by 1.
     """
 
-    def __init__(self, sentences: List[List[str]], vocab: Vocabulary, seq_len: int = 128):
+    def __init__(self, sentences: List[List[str]], vocab: Vocabulary, seq_len: int = 128): # 128 is the default sequence length (window size).
         self.seq_len = seq_len
         self.vocab = vocab
 
         # flatten all sentences into one long token-id stream
+
+        # I love NLP → [1,2,3]
+        # I love AI → [1,2,4]
+        # → [1,2,3,EOS,1,2,4,EOS]   
+
         ids: List[int] = []
         for sent in sentences:
             ids.extend(vocab.encode(sent))
             ids.append(vocab.eos_id)
 
-        # overlapping windows: stride = seq_len // 2 for 2x more training data
-        self.data: List[torch.Tensor] = []
-        stride = max(seq_len // 2, 1)
-        for i in range(0, len(ids) - seq_len, stride):
-            chunk = ids[i : i + seq_len + 1]
-            if len(chunk) == seq_len + 1:
-                self.data.append(torch.tensor(chunk, dtype=torch.long))
+            
+
+        # overlapping windows: stride = seq_len // 2 for 2x more training data(more context)
+        
+        # [1,2,3,EOS,1,2,4,EOS]
+        # seq_len = 4
+        # stride = 2
+        # i = 0: [1,2,3,EOS] → input, [2,3,EOS,1] → target
+        # i = 2: [3,EOS,1,2] → input, [EOS,1,2,4] → target
+        # i = 4: [1,2,4,EOS] → input, [2,4,EOS,EOS] → target
+        
+        
+        self.data: List[torch.Tensor] = []  # List to store the training data
+        stride = max(seq_len // 2, 1) # Stride is set to half the sequence length to create overlapping windows
+        for i in range(0, len(ids) - seq_len, stride): # Iterate through the flattened token ids
+            chunk = ids[i : i + seq_len + 1] # Create a chunk of seq_len + 1 tokens
+            if len(chunk) == seq_len + 1: # If the chunk has seq_len + 1 tokens
+                self.data.append(torch.tensor(chunk, dtype=torch.long)) # Append the chunk to the list of training data
 
     def __len__(self) -> int:
         return len(self.data)
@@ -212,25 +228,25 @@ class MLMDataset(Dataset):
                 self.chunks.append(torch.tensor(chunk, dtype=torch.long))
 
     def __len__(self) -> int:
-        return len(self.chunks)
+        return len(self.chunks) # number of samples
 
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        original = self.chunks[idx].clone()
-        masked = original.clone()
-        labels = torch.full_like(original, -100)  # ignore index
+        original = self.chunks[idx].clone() # [1,2,3,4,5]
+        masked = original.clone() # [1,2,3,4,5]
+        labels = torch.full_like(original, -100)  # ignore index ,,,,,labels = [-100, 10, -100, -100]
+        # Model only learns at masked positions
+        attn_mask = (original != self.vocab.pad_id).long() # [1,1,1,1,1]
 
-        attn_mask = (original != self.vocab.pad_id).long()
-
-        for i in range(len(original)):
-            tok = original[i].item()
+        for i in range(len(original)): # iterate through the sequence
+            tok = original[i].item() # get the token id
             if tok in (self.vocab.pad_id, self.vocab.eos_id, self.vocab.sos_id):
                 continue
-            if random.random() < self.mask_prob:
+            if random.random() < self.mask_prob: # mask 15% of the tokens
                 labels[i] = original[i]
-                r = random.random()
-                if r < 0.8:
+                r = random.random() # random number between 0 and 1
+                if r < 0.8: # 80% of the time, replace with mask token
                     masked[i] = self.vocab.mask_id
-                elif r < 0.9:
+                elif r < 0.9: # 10% of the time, replace with random token
                     masked[i] = random.randint(len(SPECIAL_TOKENS), len(self.vocab) - 1)
                 # else keep original (10%)
 
@@ -258,7 +274,7 @@ def build_datasets(
     vocab = Vocabulary(max_vocab=max_vocab, min_freq=min_freq)
     vocab.build(train_sents)  # build vocab on training data only
 
-    # Report UNK rate
+    # Report UNK rate for training data
     total_tokens = sum(len(s) for s in train_sents)
     unk_tokens = sum(1 for s in train_sents for w in s if w not in vocab.word2idx)
     unk_rate = unk_tokens / max(total_tokens, 1) * 100

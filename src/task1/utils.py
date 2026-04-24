@@ -36,8 +36,8 @@ def tokenize_plain(plain_str: str) -> list[str]:
 
 class Vocabulary:
     """Bidirectional token <-> index mapping. Index 0 = <PAD>."""
-
-    PAD_TOKEN = "<PAD>"
+    # PAD_TOKEN is a special token used for padding sequences to the same length.
+    PAD_TOKEN = "<PAD>" 
     PAD_IDX = 0
 
     def __init__(self):
@@ -75,6 +75,7 @@ class Vocabulary:
         return vocab
 
 
+# build tokens to inices
 def build_vocabularies(
     plain_file: str, cipher_file: str, space_token: str = "9"
 ) -> tuple["Vocabulary", "Vocabulary"]:

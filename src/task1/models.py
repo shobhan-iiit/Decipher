@@ -56,8 +56,8 @@ class CustomRNN(nn.Module):
         self.drop = nn.Dropout(dropout) if num_layers > 1 and dropout > 0 else None
 
     def forward(self, x, lengths):
-        B, T, _ = x.shape
-        device = x.device
+        B, T, _ = x.shape # B = batch size, T = sequence length, _ = embedding dimension
+        device = x.device # Ensure that the hidden states are on the same device as the input
         h = [torch.zeros(B, self.hidden_size, device=device) for _ in range(self.num_layers)]
         outputs = []
 
@@ -66,7 +66,7 @@ class CustomRNN(nn.Module):
             active = (t < lengths).unsqueeze(1).to(device)
             inp = x_t
             for layer, cell in enumerate(self.cells):
-                h_new = cell(inp, h[layer])
+                h_new = cell(inp, h[layer]) # h_new = hidden state of the current layer
                 h[layer] = torch.where(active, h_new, h[layer])
                 inp = self.drop(h[layer]) if self.drop and layer < self.num_layers - 1 else h[layer]
             outputs.append(h[-1].unsqueeze(1))
@@ -88,10 +88,10 @@ class CustomLSTM(nn.Module):
         self.drop = nn.Dropout(dropout) if num_layers > 1 and dropout > 0 else None
 
     def forward(self, x, lengths):
-        B, T, _ = x.shape
-        device = x.device
-        h = [torch.zeros(B, self.hidden_size, device=device) for _ in range(self.num_layers)]
-        c = [torch.zeros(B, self.hidden_size, device=device) for _ in range(self.num_layers)]
+        B, T, _ = x.shape # B = batch size, T = sequence length, _ = embedding dimension
+        device = x.device # Ensure that the hidden states are on the same device as the input
+        h = [torch.zeros(B, self.hidden_size, device=device) for _ in range(self.num_layers)] # h = hidden state of the current layer
+        c = [torch.zeros(B, self.hidden_size, device=device) for _ in range(self.num_layers)] # c = cell state of the current layer
         outputs = []
 
         for t in range(T):
@@ -114,36 +114,36 @@ class CipherModel(nn.Module):
     def __init__(self, cipher_vocab_size, plain_vocab_size, embed_dim, hidden_dim,
                  num_layers, dropout, cell_type="rnn"):
         super().__init__()
-        self.embedding = nn.Embedding(cipher_vocab_size, embed_dim, padding_idx=0)
-        rnn_cls = CustomRNN if cell_type == "rnn" else CustomLSTM
-        rnn_drop = dropout if num_layers > 1 else 0.0
-        self.rnn = rnn_cls(embed_dim, hidden_dim, num_layers, rnn_drop)
-        self.dropout = nn.Dropout(dropout)
-        self.fc = nn.Linear(hidden_dim, plain_vocab_size)
+        self.embedding = nn.Embedding(cipher_vocab_size, embed_dim, padding_idx=0) # embedding matrix of size (cipher_vocab_size, embed_dim)
+        rnn_cls = CustomRNN if cell_type == "rnn" else CustomLSTM # CustomRNN or CustomLSTM
+        rnn_drop = dropout if num_layers > 1 else 0.0 # dropout probability
+        self.rnn = rnn_cls(embed_dim, hidden_dim, num_layers, rnn_drop) # RNN or LSTM
+        self.dropout = nn.Dropout(dropout) # dropout layer
+        self.fc = nn.Linear(hidden_dim, plain_vocab_size) # linear layer
         self._init_weights()
 
     def _init_weights(self):
         nn.init.xavier_uniform_(self.embedding.weight)
         with torch.no_grad():
-            self.embedding.weight[0].fill_(0.0)
+            self.embedding.weight[0].fill_(0.0) # PAD token = zero vector
 
         for cell in self.rnn.cells:
-            nn.init.xavier_uniform_(cell.W_ih.weight)
-            nn.init.zeros_(cell.W_ih.bias)
-            nn.init.orthogonal_(cell.W_hh.weight)
-            nn.init.zeros_(cell.W_hh.bias)
+            nn.init.xavier_uniform_(cell.W_ih.weight) # Xavier initialization for input weights
+            nn.init.zeros_(cell.W_ih.bias) # zero bias for RNN/LSTM
+            nn.init.orthogonal_(cell.W_hh.weight) # Orthogonal initialization for recurrent weights
+            nn.init.zeros_(cell.W_hh.bias) # zero bias for RNN/LSTM
             if isinstance(cell, LSTMCellManual):
                 H = cell.hidden_size
                 with torch.no_grad():
-                    cell.W_ih.bias.data[H : 2 * H].fill_(1.0)
+                    cell.W_ih.bias.data[H : 2 * H].fill_(1.0) # forget gate bias = 1
 
-        nn.init.xavier_uniform_(self.fc.weight)
-        nn.init.zeros_(self.fc.bias)
+        nn.init.xavier_uniform_(self.fc.weight) # Xavier initialization for output weights
+        nn.init.zeros_(self.fc.bias) # zero bias for output layer
 
     def forward(self, cipher_idx, lengths):
-        embedded = self.embedding(cipher_idx)
-        rnn_out = self.rnn(embedded, lengths)
-        logits = self.fc(self.dropout(rnn_out))
+        embedded = self.embedding(cipher_idx) # (B, T, E)
+        rnn_out = self.rnn(embedded, lengths) # (B, T, H)
+        logits = self.fc(self.dropout(rnn_out)) # (B, T, V)
         return logits
 
     @torch.no_grad()

@@ -129,20 +129,20 @@ def _load_language_model(cfg: dict, device: str) -> tuple:
 
     Returns: (model, vocab)
     """
-    lm_cfg = cfg["language_model"]
-    lm_type = lm_cfg["type"]
+    lm_cfg = cfg["language_model"] # language model configuration
+    lm_type = lm_cfg["type"] # type of language model (ssm or bilstm)
 
     _header(f"LOADING LANGUAGE MODEL (Task 2 {lm_type.upper()})", char="-")
 
-    hf_cfg = cfg.get("huggingface", {})
-    ckpt_dir = cfg.get("output", {}).get("checkpoint_dir", "checkpoints/task2")
+    hf_cfg = cfg.get("huggingface", {}) # huggingface configuration
+    ckpt_dir = cfg.get("output", {}).get("checkpoint_dir", "checkpoints/task2") # checkpoint directory
 
     # Load vocabulary
-    vocab_filename = hf_cfg.get("lm_vocab", f"task2_{lm_type}_vocab.txt")
-    vocab_path = os.path.join(ckpt_dir, vocab_filename)
+    vocab_filename = hf_cfg.get("lm_vocab", f"task2_{lm_type}_vocab.txt") # vocabulary filename
+    vocab_path = os.path.join(ckpt_dir, vocab_filename) # vocabulary path
 
-    if not os.path.isfile(vocab_path):
-        if hf_cfg.get("enabled", False):
+    if not os.path.isfile(vocab_path): # if vocabulary not found
+        if hf_cfg.get("enabled", False): # if huggingface is enabled
             print(f"  >> Downloading {vocab_filename} from HuggingFace...")
             downloaded = _download_from_hf(hf_cfg["repo_id"], vocab_filename, ckpt_dir)
             if downloaded:
@@ -151,12 +151,12 @@ def _load_language_model(cfg: dict, device: str) -> tuple:
                 print(f"  ERROR: Could not load LM vocabulary.")
                 return None, None
 
-    vocab = LMVocabulary.load(vocab_path)
+    vocab = LMVocabulary.load(vocab_path) # load vocabulary
     print(f"  >> LM vocabulary loaded: {len(vocab)} tokens")
 
     # Build model
-    mc = lm_cfg["model"]
-    if lm_type == "ssm":
+    mc = lm_cfg["model"] # model configuration
+    if lm_type == "ssm": # if ssm model
         model = SSMModel(
             vocab_size=len(vocab),
             embedding_dim=mc.get("embedding_dim", 256),
@@ -164,7 +164,7 @@ def _load_language_model(cfg: dict, device: str) -> tuple:
             state_dim=mc.get("state_dim", 64),
             n_layers=mc.get("n_layers", 4),
             dropout=mc.get("dropout", 0.1),
-            pad_id=vocab.pad_id,
+            pad_id=vocab.pad_id, # padding token id, pad_id is required so the model can ignore padding tokens during training and inference.
         )
     else:  # bilstm
         model = BiLSTMModel(
@@ -218,7 +218,7 @@ def _decrypt_file(
 
     Returns: (predicted_texts, reference_texts)
     """
-    space_token = cfg.get("space_token", "9")
+    space_token = cfg.get("space_token", "9") 
     max_seq_len = cfg.get("data", {}).get("max_seq_len", 256)
     batch_size = cfg.get("data", {}).get("batch_size", 256)
 
@@ -226,7 +226,7 @@ def _decrypt_file(
     if max_samples:
         pairs = pairs[:max_samples]
     
-    dataset = CipherDataset(pairs, cipher_vocab, plain_vocab, max_seq_len, space_token)
+    dataset = CipherDataset(pairs, cipher_vocab, plain_vocab, max_seq_len, space_token) # HELLO → [8, 5, 12, 12, 15]
 
     from torch.utils.data import DataLoader
     loader = DataLoader(
@@ -238,12 +238,12 @@ def _decrypt_file(
     predicted_texts = []
     reference_texts = []
 
-    for cipher_batch, plain_batch, lengths in tqdm(loader, desc="    decrypting", leave=False):
-        cipher_batch = cipher_batch.to(device)
+    for cipher_batch, plain_batch, lengths in tqdm(loader, desc="    decrypting", leave=False): # tqdm is used to show the progress of the decryption process.
+        cipher_batch = cipher_batch.to(device) #GPU / CPU transfer
         lengths = lengths.to(device)
-        predictions = model.predict(cipher_batch, lengths)
+        predictions = model.predict(cipher_batch, lengths) # model.predict() is a method of the CipherModel class that is used to decrypt the cipher text.
 
-        for i in range(cipher_batch.size(0)):
+        for i in range(cipher_batch.size(0)): # cipher_batch.size(0) is the number of samples in the batch.
             length = lengths[i].item()
             pred_str = "".join(plain_vocab.decode(predictions[i, :length].tolist()))
             ref_str = "".join(plain_vocab.decode(plain_batch[i, :length].tolist()))

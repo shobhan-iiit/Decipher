@@ -40,13 +40,13 @@ class SSMCorrector:
         Returns:
             Corrected text string.
         """
-        words = text.split()
-        if len(words) < 2:
+        words = text.split() #Convert sentence → list of words
+        if len(words) < 2: # If the text is too short, return it as is.
             return text
 
-        corrected = list(words)
+        corrected = list(words) # Create a copy of the words list to store the corrected text.
 
-        # Process in chunks of context_window
+        # Process in chunks of context_window .SSM has limited context, so we process in chunks
         chunk_size = self.context_window - 1  # leave room
         for start in range(0, len(words), chunk_size):
             end = min(start + chunk_size, len(words))
@@ -57,8 +57,8 @@ class SSMCorrector:
             input_ids = torch.tensor([token_ids], dtype=torch.long, device=self.device)
 
             # Get LM predictions
-            logits = self.model(input_ids)  # (1, L, V)
-            probs = F.softmax(logits, dim=-1)  # (1, L, V)
+            logits = self.model(input_ids)  # (1, L, V) L->seq length, V->vocab size
+            probs = F.softmax(logits, dim=-1)  # (1, L, V) 
 
             # For each position (except the first — no left context),
             # check if the LM's predicted next word differs from actual
@@ -136,16 +136,16 @@ class BiLSTMCorrector:
             chunk = words[start:end]
             
             # Encode original chunk
-            original_ids = self.vocab.encode(chunk)
-            word_ids = [self.vocab.word2idx.get(w, self.vocab.unk_id) for w in chunk]
+            original_ids = self.vocab.encode(chunk) # Convert words to token IDs
+            word_ids = [self.vocab.word2idx.get(w, self.vocab.unk_id) for w in chunk] # used later for prob. check
             
             # Create a batch of masked sequences (one for each word position)
             # Batch size = len(chunk), Seq len = len(chunk)
             masked_batch = []
-            for i in range(len(chunk)):
-                m_ids = list(original_ids)
-                m_ids[i] = self.vocab.mask_id
-                masked_batch.append(m_ids)
+            for i in range(len(chunk)): # You create L different sentences, each masking one word
+                m_ids = list(original_ids) # Copy of original IDs
+                m_ids[i] = self.vocab.mask_id # Mask the i-th word
+                masked_batch.append(m_ids) # Add to batch
             
             input_tensor = torch.tensor(masked_batch, dtype=torch.long, device=self.device)
             logits = self.model(input_tensor)  # (L, L, V)

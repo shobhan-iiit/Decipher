@@ -44,17 +44,17 @@ def train_one_epoch(model, loader, optimizer, criterion, device, clip_grad,
         batch_size, seq_len, vocab_size = logits.shape
         loss = criterion(logits.view(batch_size * seq_len, vocab_size), plain.view(batch_size * seq_len))
 
-        optimizer.zero_grad()
-        loss.backward()
-        nn.utils.clip_grad_norm_(model.parameters(), clip_grad)
-        optimizer.step()
+        optimizer.zero_grad() # Clear previous gradients
+        loss.backward() # Compute gradients
+        nn.utils.clip_grad_norm_(model.parameters(), clip_grad) # Clip gradients to prevent exploding gradients
+        optimizer.step() # Update weights
 
-        mask = plain != 0
+        mask = plain != 0 # Create a mask to ignore padding tokens
         non_pad_count = mask.sum().item()
-        total_loss += loss.item() * non_pad_count
-        total_tokens += non_pad_count
-        predictions = logits.argmax(dim=-1)
-        correct_tokens += (predictions[mask] == plain[mask]).sum().item()
+        total_loss += loss.item() * non_pad_count # Accumulate loss weighted by the number of non-padding tokens
+        total_tokens += non_pad_count # Count non-padding tokens
+        predictions = logits.argmax(dim=-1) # Get predicted tokens
+        correct_tokens += (predictions[mask] == plain[mask]).sum().item() # Count correct predictions
 
         # Print sample prediction mid-training
         if plain_vocab is not None and (batch_idx + 1) % sample_interval == 0:

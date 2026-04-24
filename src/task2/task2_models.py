@@ -35,7 +35,7 @@ class SSMLayer(nn.Module):
         self.state_dim = state_dim
 
         # Learnable SSM parameters (diagonal A for efficiency)
-        self.log_A = nn.Parameter(torch.zeros(state_dim))               # log(-A)
+        self.log_A = nn.Parameter(torch.zeros(state_dim))               # log(-A) 
         self.B = nn.Parameter(torch.randn(state_dim, input_dim) * 0.01)
         self.C = nn.Parameter(torch.randn(input_dim, state_dim) * 0.01)
         self.D = nn.Parameter(torch.ones(input_dim))
@@ -52,6 +52,9 @@ class SSMLayer(nn.Module):
         B_bar = self.B * delta.unsqueeze(0)         # (state_dim, input_dim)
 
         # Sequential scan (numerically stable)
+        # x_t = A_bar * x_{t-1} + B_bar * u_t
+        # y_t = C * x_t + D * u_t
+
         x = torch.zeros(batch, self.state_dim, device=u.device)
         outputs = []
         for t in range(seq_len):
@@ -61,7 +64,7 @@ class SSMLayer(nn.Module):
             y = torch.einsum("in,bn->bi", self.C, x) + self.D * u_t     # (B, D)
             outputs.append(y)
 
-        return torch.stack(outputs, dim=1)  # (B, L, D)
+        return torch.stack(outputs, dim=1)  # (B, L, D) , output at each time step
 
 
 class SSMBlock(nn.Module):
@@ -76,11 +79,11 @@ class SSMBlock(nn.Module):
 
     def forward(self, x: Tensor) -> Tensor:
         residual = x
-        x = self.norm(x)
-        x = self.ssm(x)
-        x = self.act(x)
-        x = self.dropout(x)
-        return x + residual
+        x = self.norm(x)  # pre-norm (better gradient flow) 
+        x = self.ssm(x)   # SSM layer
+        x = self.act(x)   
+        x = self.dropout(x) # dropout
+        return x + residual # residual connection
 
 
 class SSMModel(nn.Module):
@@ -88,6 +91,8 @@ class SSMModel(nn.Module):
     Stacked SSM for Next Word Prediction.
     Embedding → projection → SSM blocks → LN → LM head (tied).
     """
+
+    
 
     def __init__(
         self,
@@ -100,40 +105,40 @@ class SSMModel(nn.Module):
         pad_id: int = 0,
     ):
         super().__init__()
-        self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=pad_id)
+        self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=pad_id)  #[5,10,23] → [[...256...], [...256...], [...256...]]
         self.input_proj = nn.Linear(embedding_dim, hidden_dim)
         self.dropout = nn.Dropout(dropout)
 
         self.blocks = nn.ModuleList([
-            SSMBlock(hidden_dim, state_dim, dropout) for _ in range(n_layers)
+            SSMBlock(hidden_dim, state_dim, dropout) for _ in range(n_layers) # stack SSM blocks
         ])
 
-        self.norm = nn.LayerNorm(hidden_dim)
-        self.output_proj = nn.Linear(hidden_dim, embedding_dim)
-        self.lm_head = nn.Linear(embedding_dim, vocab_size, bias=False)
+        self.norm = nn.LayerNorm(hidden_dim) # final layer norm
+        self.output_proj = nn.Linear(hidden_dim, embedding_dim) # output projection Converts back to embedding space
+        self.lm_head = nn.Linear(embedding_dim, vocab_size, bias=False) # language model head outputs logits for each word in the vocabulary
 
         # Tie weights
         self.lm_head.weight = self.embedding.weight
 
-        self._init_weights()
+        self._init_weights() # initialize weights
 
     def _init_weights(self):
-        nn.init.normal_(self.embedding.weight, std=0.02)
+        nn.init.normal_(self.embedding.weight, std=0.02) # initialize embedding weights
         for m in self.modules():
             if isinstance(m, nn.Linear) and m is not self.lm_head:
-                nn.init.xavier_uniform_(m.weight)
+                nn.init.xavier_uniform_(m.weight) # initialize linear weights
                 if m.bias is not None:
-                    nn.init.zeros_(m.bias)
+                    nn.init.zeros_(m.bias) # initialize biases to zero
 
     def forward(self, x: Tensor) -> Tensor:
         """x: (B, L) → (B, L, V) logits"""
-        h = self.dropout(self.embedding(x))       # (B, L, E)
-        h = self.input_proj(h)                    # (B, L, H)
+        h = self.dropout(self.embedding(x))       # (B, L, E) B = batch size, L = sequence length, E = embedding dimensionS
+        h = self.input_proj(h)                    # (B, L, H) H = hidden dimension
         for block in self.blocks:
             h = block(h)
         h = self.norm(h)
-        h = self.output_proj(h)                   # (B, L, E)
-        return self.lm_head(h)                    # (B, L, V)
+        h = self.output_proj(h)                   # (B, L, E) Output projection
+        return self.lm_head(h)                    # (B, L, V) V = vocabulary size
 
 
 # ═══════════════════════════════════════════════
@@ -146,7 +151,7 @@ class LSTMCell(nn.Module):
     def __init__(self, input_dim: int, hidden_dim: int):
         super().__init__()
         self.hidden_dim = hidden_dim
-        self.W_ih = nn.Linear(input_dim, 4 * hidden_dim)
+        self.W_ih = nn.Linear(input_dim, 4 * hidden_dim) #input (i), forget (f), candidate (g), output (o)
         self.W_hh = nn.Linear(hidden_dim, 4 * hidden_dim, bias=False)
 
     def forward(self, x: Tensor, h: Tensor, c: Tensor) -> tuple[Tensor, Tensor]:
@@ -157,7 +162,7 @@ class LSTMCell(nn.Module):
         o = torch.sigmoid(o)
         g = torch.tanh(g)
         c_t = f * c + i * g
-        h_t = o * torch.tanh(c_t)
+        h_t = o * torch.tanh(c_t) # h_t = hidden state, c_t = cell state
         return h_t, c_t
 
 
@@ -181,7 +186,7 @@ class BiLSTMLayer(nn.Module):
             in_dim = input_dim if i == 0 else 2 * hidden_dim
             self.fwd_cells.append(LSTMCell(in_dim, hidden_dim))
             self.bwd_cells.append(LSTMCell(in_dim, hidden_dim))
-            self.layer_norms.append(nn.LayerNorm(2 * hidden_dim))
+            self.layer_norms.append(nn.LayerNorm(2 * hidden_dim)) # Normalize concatenated output
 
     def forward(self, x: Tensor) -> Tensor:
         """x: (B, L, D) → (B, L, 2H)"""

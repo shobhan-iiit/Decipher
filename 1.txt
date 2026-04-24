@@ -2,3 +2,13 @@ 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
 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
 export HF_TOKEN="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"
 export WANDB_API_KEY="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"
+source $HOME/.local/bin/env
+uv sync
+uv run main.py task1_lstm --mode both
+
+
+The SSM model first converts tokens into embeddings and projects them into a hidden space. 
+The sequence is then processed through stacked SSM blocks, where each block updates a hidden state using parameters A, B, C, and D.
+ Here, B controls how input affects the state, C maps the state to output, and D provides a direct input-to-output connection. 
+ After processing, the output is normalized, projected back to embedding space, and passed through a language model head
+  to predict the next word.
